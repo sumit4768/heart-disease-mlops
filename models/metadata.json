@@ -2,8 +2,8 @@
   "model_name": "logistic_regression",
   "model_version": "logistic_regression-v1",
   "registry_version": 1,
-  "mlflow_run_id": "e783e68053614636b5262bc84b7082e9",
-  "trained_at": "2026-12-13T07:59:47+00:00",
+  "mlflow_run_id": "bc602b0bc95e4848bd0373efb36ed948",
+  "trained_at": "2026-12-23T09:49:07+00:00",
   "best_params": {
     "C": 0.3,
     "class_weight": "balanced",

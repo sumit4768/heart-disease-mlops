@@ -4,8 +4,8 @@ All checks passed!
 19 files already formatted
 
 [1;34m==> 2/5 Data download + checksum[0m
-[ok] /home/claude/heart-disease-mlops/data/raw/processed.cleveland.data already present (checksum verified)
-[ok] cleaned dataset: 303 rows -> /home/claude/heart-disease-mlops/data/processed/heart_clean.csv
+[ok] ~/heart-disease-mlops/data/raw/processed.cleveland.data already present (checksum verified)
+[ok] cleaned dataset: 303 rows -> ~/heart-disease-mlops/data/processed/heart_clean.csv
 
 [1;34m==> 3/5 Unit tests (pytest + coverage)[0m
 ....................................F                                    [100%]
