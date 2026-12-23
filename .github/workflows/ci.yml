@@ -127,8 +127,11 @@ jobs:
       - name: Container logs
         if: always()
         run: docker logs api
+      # Publishing is optional: it needs Settings > Actions > General > Workflow permissions
+      # set to "Read and write". Build/test/smoke failures above still fail the pipeline.
       - name: Push to GHCR (main only)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        continue-on-error: true
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
           # Image is named after the repository so GHCR links the package to it.
