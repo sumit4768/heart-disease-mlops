@@ -18,11 +18,13 @@ Captured from a real run of this repository (MLflow UI, Swagger, Docker containe
 | term_05 / term_06 | Docker build; container run + smoke test (healthy) |
 | term_07 / term_08 | JSON request logs; Prometheus /metrics |
 | term_09 | Kubernetes manifests validated against the v1.30 schema |
+| ci_01_github_actions_run.png | GitHub Actions run #3 on sumit4768/heart-disease-mlops: 4 green jobs, artifacts, run history (rendered from the GitHub REST API) |
+| ci_02 / ci_03 | Real job-log excerpts from that run: model comparison + metrics; 36 tests passing + Docker smoke test |
+| git_01_commit_history.png | Commit history on main, all commits by sumit4768 (from the GitHub REST API) |
 
 ## Still to capture on your machine (add here before submitting)
 
-* `ci_01_github_actions_run.png` — green workflow run on GitHub (Actions tab)
-* `ci_02_github_actions_artifacts.png` — artifacts list / job summary
+* `ci_04_github_actions_browser.png` (optional) — the same run as seen in your browser on the Actions tab
 * `k8s_01_get_pods_svc.png` — `kubectl -n heart-mlops get pods,svc` on Minikube
 * `k8s_02_predict_via_service.png` — smoke test against the LoadBalancer / NodePort URL
 * `monitoring_01_grafana.png` — Grafana dashboard after `docker compose up` + demo traffic
