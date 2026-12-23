@@ -1,0 +1,103 @@
+{
+  "model_name": "logistic_regression",
+  "model_version": "logistic_regression-v1",
+  "registry_version": 1,
+  "mlflow_run_id": "e783e68053614636b5262bc84b7082e9",
+  "trained_at": "2026-12-13T07:59:47+00:00",
+  "best_params": {
+    "C": 0.3,
+    "class_weight": "balanced",
+    "l1_ratio": 0.0
+  },
+  "metrics": {
+    "cv_accuracy_mean": 0.8552,
+    "cv_precision_mean": 0.8819,
+    "cv_recall_mean": 0.8008,
+    "cv_f1_mean": 0.8342,
+    "cv_roc_auc_mean": 0.9068,
+    "cv_accuracy_std": 0.027,
+    "cv_precision_std": 0.0702,
+    "cv_recall_std": 0.075,
+    "cv_f1_std": 0.0325,
+    "cv_roc_auc_std": 0.0205,
+    "test_accuracy": 0.8689,
+    "test_precision": 0.8125,
+    "test_recall": 0.9286,
+    "test_f1": 0.8667,
+    "test_roc_auc": 0.961
+  },
+  "features": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+    "ca",
+    "sex",
+    "fbs",
+    "exang",
+    "cp",
+    "restecg",
+    "slope",
+    "thal"
+  ],
+  "feature_ranges": {
+    "age": [
+      29.0,
+      77.0
+    ],
+    "trestbps": [
+      94.0,
+      200.0
+    ],
+    "chol": [
+      126.0,
+      564.0
+    ],
+    "thalach": [
+      71.0,
+      202.0
+    ],
+    "oldpeak": [
+      0.0,
+      6.2
+    ],
+    "ca": [
+      0.0,
+      3.0
+    ],
+    "sex": [
+      0.0,
+      1.0
+    ],
+    "fbs": [
+      0.0,
+      1.0
+    ],
+    "exang": [
+      0.0,
+      1.0
+    ],
+    "cp": [
+      1.0,
+      4.0
+    ],
+    "restecg": [
+      0.0,
+      2.0
+    ],
+    "slope": [
+      1.0,
+      3.0
+    ],
+    "thal": [
+      3.0,
+      7.0
+    ]
+  },
+  "threshold": 0.5,
+  "data_md5": "2d91a8ff69cfd9616aa47b59d6f843db",
+  "sklearn_version": "1.9.1",
+  "python_version": "3.13.18",
+  "quick_mode": false
+}

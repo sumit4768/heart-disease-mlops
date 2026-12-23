@@ -1,0 +1,17 @@
+{
+  "cv_accuracy_mean": 0.8552,
+  "cv_precision_mean": 0.8819,
+  "cv_recall_mean": 0.8008,
+  "cv_f1_mean": 0.8342,
+  "cv_roc_auc_mean": 0.9068,
+  "cv_accuracy_std": 0.027,
+  "cv_precision_std": 0.0702,
+  "cv_recall_std": 0.075,
+  "cv_f1_std": 0.0325,
+  "cv_roc_auc_std": 0.0205,
+  "test_accuracy": 0.8689,
+  "test_precision": 0.8125,
+  "test_recall": 0.9286,
+  "test_f1": 0.8667,
+  "test_roc_auc": 0.961
+}
