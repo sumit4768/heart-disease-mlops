@@ -15,7 +15,7 @@ An end-to-end, reproducible ML system that predicts the presence of heart diseas
 | Packaging | `models/model.joblib` (full preprocessing + model pipeline), `metadata.json`, pinned `requirements.txt` |
 | API | FastAPI: `/predict`, `/predict/batch`, `/health`, `/model-info`, `/metrics`, Swagger at `/docs` |
 | Tests | 36 pytest tests (data, features, model, API) |
-| CI/CD | GitHub Actions: lint → test → train + quality gate → Docker build + smoke test → push to GHCR |
+| CI/CD | GitHub Actions: lint → test → train + quality gate → Docker build + smoke test → push to GHCR (`ghcr.io/sumit4768/heart-disease-mlops`) |
 | Deploy | Dockerfile (non-root, read-only FS), Kubernetes manifests (Deployment, LoadBalancer + NodePort Service, Ingress, HPA), Helm chart |
 | Monitoring | Prometheus metrics + alert rules, provisioned Grafana dashboard, structured JSON request logs, input-drift counter |
 
@@ -111,7 +111,7 @@ kubectl apply -f k8s/monitoring.yaml      # Prometheus on http://$(minikube ip):
 
 Helm alternative: `helm install heart-api helm/heart-api -n heart-mlops --create-namespace`.
 
-For a public cloud (GKE/EKS/AKS): push the image (CI pushes to `ghcr.io/sumit4768/heart-disease-api`), set that image in `k8s/deployment.yaml`, and `kubectl apply` — the `LoadBalancer` Service gets a public IP.
+For a public cloud (GKE/EKS/AKS): push the image (CI pushes to `ghcr.io/sumit4768/heart-disease-mlops`), set that image in `k8s/deployment.yaml`, and `kubectl apply` — the `LoadBalancer` Service gets a public IP.
 
 ### CI/CD
 

@@ -116,7 +116,10 @@ jobs:
           name: model-and-mlflow
           path: .
       - name: Build image
-        run: docker build -t $IMAGE_NAME:${{ github.sha }} -t $IMAGE_NAME:latest .
+        run: |
+          docker build \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            -t $IMAGE_NAME:${{ github.sha }} -t $IMAGE_NAME:latest .
       - name: Run container
         run: docker run -d --name api -p 8000:8000 $IMAGE_NAME:latest
       - name: Smoke test /health and /predict
@@ -128,8 +131,10 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          # Image is named after the repository so GHCR links the package to it.
+          IMAGE=ghcr.io/$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           for tag in ${{ github.sha }} latest; do
-            docker tag $IMAGE_NAME:latest ghcr.io/$OWNER/$IMAGE_NAME:$tag
-            docker push ghcr.io/$OWNER/$IMAGE_NAME:$tag
+            docker tag $IMAGE_NAME:latest $IMAGE:$tag
+            docker push $IMAGE:$tag
           done
+          echo "Published $IMAGE:latest" >> $GITHUB_STEP_SUMMARY

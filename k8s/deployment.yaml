@@ -32,7 +32,7 @@ spec:
       containers:
         - name: api
           # Minikube: `minikube image load heart-disease-api:latest`
-          # Cloud:    replace with ghcr.io/sumit4768/heart-disease-api:<tag>
+          # Cloud:    replace with ghcr.io/sumit4768/heart-disease-mlops:<tag>
           image: heart-disease-api:latest
           imagePullPolicy: IfNotPresent
           ports:
