@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+junit*.xml
+.ipynb_checkpoints/
+
+# MLflow local store (re-created by `make train`)
+mlruns/
+mlartifacts/
+mlflow.db
+
+# NOTE: models/model.joblib + metadata.json are committed on purpose so the
+# Docker image can be built without re-training. CI re-trains and uploads a fresh copy.

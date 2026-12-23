@@ -1,0 +1,24 @@
+# Full environment: data, EDA, training, experiment tracking, serving, testing.
+# Tested on Python 3.12 and 3.13.  Install:  pip install -r requirements.txt
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+skops==0.16.0
+mlflow==3.18.1
+matplotlib==3.11.2
+seaborn==0.13.2
+fastapi==0.168.0
+uvicorn==0.54.0
+pydantic==2.13.5
+prometheus-client==0.26.0
+httpx==0.29.0
+pytest==9.1.1
+pytest-cov==7.1.0
+ruff==0.17.7
+nbformat
+nbclient
+ipykernel
+-e .

@@ -1,0 +1,12 @@
+# Minimal runtime for the Docker image (inference only).
+# Versions match requirements.txt so the pickled pipeline loads identically.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+fastapi==0.168.0
+uvicorn==0.54.0
+pydantic==2.13.5
+prometheus-client==0.26.0
