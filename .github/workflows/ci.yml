@@ -1,0 +1,135 @@
+name: CI/CD - heart disease MLOps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  IMAGE_NAME: heart-disease-api
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install ruff==0.17.7
+      - name: Ruff lint
+        run: ruff check . --output-format=github
+      - name: Ruff format check
+        run: ruff format --check .
+
+  test:
+    name: Unit tests (pytest)
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Verify / download dataset
+        run: python scripts/download_data.py
+      - name: Run tests
+        run: |
+          pytest --junitxml=reports/junit.xml \
+                 --cov=heart --cov=api --cov-report=xml:reports/coverage.xml --cov-report=term
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: reports/*.xml
+
+  train:
+    name: Train & track models (MLflow)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download data
+        run: python scripts/download_data.py
+      - name: EDA figures
+        run: python -m heart.eda
+      - name: Train (full search on main, quick on PRs)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python -m heart.train --quick
+          else
+            python -m heart.train
+          fi
+      - name: Quality gate - fail if ROC-AUC regresses below 0.85
+        run: |
+          python - <<'EOF'
+          import json, sys
+          m = json.load(open("models/metadata.json"))["metrics"]
+          print(json.dumps(m, indent=2))
+          if m["cv_roc_auc_mean"] < 0.85:
+              sys.exit(f"Quality gate failed: cv_roc_auc_mean={m['cv_roc_auc_mean']:.3f} < 0.85")
+          EOF
+      - name: Job summary
+        run: |
+          echo "## Model comparison" >> $GITHUB_STEP_SUMMARY
+          python -c "import pandas as pd; print(pd.read_csv('reports/model_comparison.csv').to_markdown(index=False))" >> $GITHUB_STEP_SUMMARY || cat reports/model_comparison.csv >> $GITHUB_STEP_SUMMARY
+      - name: Upload model + MLflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-and-mlflow
+          path: |
+            models/
+            reports/
+            mlflow.db
+            mlruns/
+          retention-days: 14
+
+  docker:
+    name: Build & smoke-test Docker image
+    needs: train
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use freshly trained model
+        uses: actions/download-artifact@v4
+        with:
+          name: model-and-mlflow
+          path: .
+      - name: Build image
+        run: docker build -t $IMAGE_NAME:${{ github.sha }} -t $IMAGE_NAME:latest .
+      - name: Run container
+        run: docker run -d --name api -p 8000:8000 $IMAGE_NAME:latest
+      - name: Smoke test /health and /predict
+        run: ./scripts/smoke_test.sh http://localhost:8000
+      - name: Container logs
+        if: always()
+        run: docker logs api
+      - name: Push to GHCR (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          for tag in ${{ github.sha }} latest; do
+            docker tag $IMAGE_NAME:latest ghcr.io/$OWNER/$IMAGE_NAME:$tag
+            docker push ghcr.io/$OWNER/$IMAGE_NAME:$tag
+          done
