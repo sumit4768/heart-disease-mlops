@@ -1,0 +1,41 @@
+# Local stack: API + Prometheus + Grafana.
+#   docker compose up --build
+#   API        http://localhost:8000/docs
+#   Prometheus http://localhost:9090
+#   Grafana    http://localhost:3000  (admin / admin) -> "Heart MLOps" folder
+#   MLflow UI  run separately: mlflow ui --backend-store-uri sqlite:///mlflow.db
+services:
+  api:
+    build: .
+    image: heart-disease-api:latest
+    ports: ["8000:8000"]
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["9090:9090"]
+    depends_on: [api]
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
+
+  # Generates steady demo traffic so the dashboard has data (optional).
+  traffic:
+    image: curlimages/curl:8.8.0
+    profiles: ["demo"]
+    depends_on: [api]
+    volumes:
+      - ./scripts/sample_request.json:/sample.json:ro
+    entrypoint: ["sh", "-c", "while true; do curl -s -X POST http://api:8000/predict -H 'Content-Type: application/json' -d @/sample.json >/dev/null; sleep 0.5; done"]

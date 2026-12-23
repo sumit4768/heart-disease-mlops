@@ -1,0 +1,14 @@
+heart_api_requests_total{endpoint="/health",method="GET",status="200"} 16.0
+heart_api_requests_total{endpoint="/predict",method="POST",status="200"} 244.0
+heart_api_requests_total{endpoint="/predict",method="POST",status="422"} 8.0
+heart_api_request_latency_seconds_count{endpoint="/health"} 16.0
+heart_api_request_latency_seconds_sum{endpoint="/health"} 0.01737410599980649
+heart_api_request_latency_seconds_count{endpoint="/predict"} 252.0
+heart_api_request_latency_seconds_sum{endpoint="/predict"} 2.958381506999558
+heart_api_requests_in_progress 1.0
+heart_api_predictions_total{label="no_heart_disease"} 123.0
+heart_api_predictions_total{label="heart_disease"} 121.0
+heart_api_prediction_probability_count 244.0
+heart_api_prediction_probability_sum 121.83039999999995
+heart_api_input_out_of_training_range_total{feature="age"} 8.0
+heart_api_model_info{model_name="logistic_regression",model_version="logistic_regression-v1"} 1.0

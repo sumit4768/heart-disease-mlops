@@ -1,0 +1,16 @@
+replicaCount: 2
+image:
+  repository: heart-disease-api
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  type: LoadBalancer
+  port: 80
+ingress:
+  enabled: false
+  host: heart-api.local
+  className: nginx
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: 500m, memory: 512Mi}
+logLevel: INFO

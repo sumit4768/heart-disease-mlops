@@ -1,0 +1,39 @@
+
+[1;34m==> 1/5 Lint (ruff check + format check)[0m
+All checks passed!
+19 files already formatted
+
+[1;34m==> 2/5 Data download + checksum[0m
+[ok] /home/claude/heart-disease-mlops/data/raw/processed.cleveland.data already present (checksum verified)
+[ok] cleaned dataset: 303 rows -> /home/claude/heart-disease-mlops/data/processed/heart_clean.csv
+
+[1;34m==> 3/5 Unit tests (pytest + coverage)[0m
+....................................F                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_deliberately_broken ___________________________
+
+    def test_deliberately_broken():
+        # Temporary test used only to demonstrate that the pipeline fails loudly.
+>       assert 1 + 1 == 3, "deliberate failure to demonstrate CI gating"
+E       AssertionError: deliberate failure to demonstrate CI gating
+E       assert (1 + 1) == 3
+
+tests/test_zz_failure_demo.py:3: AssertionError
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+api/main.py              121      4    97%   95-96, 142, 182
+src/heart/data.py         49     10    80%   82-87, 91-94
+src/heart/eda.py         122    122     0%   6-192
+src/heart/predict.py      29      4    86%   21, 49-70
+src/heart/train.py       168    117    30%   134-138, 142-147, 151-163, 168-173, 183-247, 259-269, 273-372, 376-378
+----------------------------------------------------
+TOTAL                    575    257    55%
+
+5 files skipped due to complete coverage.
+=========================== short test summary info ============================
+FAILED tests/test_zz_failure_demo.py::test_deliberately_broken - AssertionErr...
+1 failed, 36 passed in 3.29s
+exit=1

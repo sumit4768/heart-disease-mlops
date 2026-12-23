@@ -1,0 +1,35 @@
+# LoadBalancer service. On Minikube run `minikube tunnel` to get an external IP;
+# on GKE/EKS/AKS the cloud provisions a public load balancer automatically.
+apiVersion: v1
+kind: Service
+metadata:
+  name: heart-api
+  namespace: heart-mlops
+  labels:
+    app: heart-api
+spec:
+  type: LoadBalancer
+  selector:
+    app: heart-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+# NodePort alternative - reachable at http://<node-ip>:30080 without a tunnel.
+apiVersion: v1
+kind: Service
+metadata:
+  name: heart-api-nodeport
+  namespace: heart-mlops
+  labels:
+    app: heart-api
+spec:
+  type: NodePort
+  selector:
+    app: heart-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30080
